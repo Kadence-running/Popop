@@ -1,0 +1,81 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  password      String
+  firstName     String?
+  lastName      String?
+  avatar        String?
+  bio           String?
+  stats_level   Int        @default(1)
+  total_sessions Int       @default(0)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  strava_id     String?    @unique
+  strava_token  String?
+  strava_refresh_token String?
+
+  workouts      Workout[]
+  sessions      Session[]
+}
+
+model Workout {
+  id          String     @id @default(cuid())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  title       String
+  description String?
+  level       Int        @default(1)
+  duration    Int        // in minutes
+  exercises   Exercise[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Exercise {
+  id          String     @id @default(cuid())
+  workoutId   String
+  workout     Workout    @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  
+  name        String
+  sets        Int?
+  reps        Int?
+  duration    Int?       // in seconds
+  distance    Float?     // in km
+  notes       String?
+  order       Int
+}
+
+model Session {
+  id          String     @id @default(cuid())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  workout_id  String?
+  strava_id   String?    @unique
+  
+  title       String
+  duration    Int        // in minutes
+  distance    Float?     // in km
+  calories    Int?
+  avg_heart_rate Int?
+  max_heart_rate Int?
+  type        String     // "running", "cycling", "swimming", etc.
+  
+  date        DateTime
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}

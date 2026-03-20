@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Nageur -->
+  <defs>
+    <linearGradient id="swim_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ef4444;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#dc2626;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Eau -->
+  <path d="M 20 120 Q 40 115 60 120 T 100 120 T 140 120 T 180 120 L 180 180 L 20 180 Z" fill="url(#swim_grad)" opacity="0.3"/>
+  
+  <!-- Jambes -->
+  <ellipse cx="90" cy="130" rx="8" ry="15" fill="url(#swim_grad)" transform="rotate(-30 90 130)"/>
+  <ellipse cx="110" cy="135" rx="8" ry="15" fill="url(#swim_grad)" transform="rotate(30 110 135)"/>
+  
+  <!-- Corps -->
+  <ellipse cx="100" cy="90" rx="12" ry="20" fill="url(#swim_grad)"/>
+  
+  <!-- Bras -->
+  <path d="M 88 100 Q 70 85 65 75" stroke="url(#swim_grad)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M 112 100 Q 130 85 135 75" stroke="url(#swim_grad)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Tête -->
+  <circle cx="100" cy="65" r="9" fill="url(#swim_grad)"/>
+</svg>

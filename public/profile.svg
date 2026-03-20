@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="profileGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ef4444;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#dc2626;stop-opacity:1" />
+    </linearGradient>
+    <filter id="profileShadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#profileGradient)" filter="url(#profileShadow)" />
+
+  <!-- Head -->
+  <circle cx="100" cy="65" r="28" fill="#ffffff" opacity="0.95" />
+
+  <!-- Body -->
+  <ellipse cx="100" cy="130" rx="32" ry="38" fill="#ffffff" opacity="0.95" />
+
+  <!-- Shoulders -->
+  <ellipse cx="75" cy="125" rx="12" ry="18" fill="#ffffff" opacity="0.95" />
+  <ellipse cx="125" cy="125" rx="12" ry="18" fill="#ffffff" opacity="0.95" />
+
+  <!-- Profile Icon -->
+  <circle cx="100" cy="65" r="20" fill="#f3f4f6" opacity="0.9" />
+
+  <!-- Face Details -->
+  <circle cx="95" cy="62" r="2" fill="#1f2937" />
+  <circle cx="105" cy="62" r="2" fill="#1f2937" />
+  <path d="M 95 70 Q 100 73 105 70" stroke="#1f2937" stroke-width="1.5" fill="none" stroke-linecap="round" />
+
+  <!-- Decorative Lines -->
+  <line x1="70" y1="140" x2="130" y2="140" stroke="#ffffff" stroke-width="2" opacity="0.4" />
+</svg>

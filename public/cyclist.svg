@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Cycliste -->
+  <defs>
+    <linearGradient id="bike_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ef4444;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#dc2626;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Roue arrière -->
+  <circle cx="60" cy="100" r="25" fill="none" stroke="url(#bike_grad)" stroke-width="4"/>
+  <circle cx="60" cy="100" r="2" fill="url(#bike_grad)"/>
+  
+  <!-- Roue avant -->
+  <circle cx="140" cy="100" r="25" fill="none" stroke="url(#bike_grad)" stroke-width="4"/>
+  <circle cx="140" cy="100" r="2" fill="url(#bike_grad)"/>
+  
+  <!-- Cadre -->
+  <line x1="60" y1="100" x2="100" y2="70" stroke="url(#bike_grad)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="70" x2="140" y2="100" stroke="url(#bike_grad)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="60" y1="100" x2="100" y2="70" stroke="url(#bike_grad)" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Cycliste - Corps -->
+  <ellipse cx="105" cy="60" rx="8" ry="12" fill="url(#bike_grad)"/>
+  
+  <!-- Tête -->
+  <circle cx="105" cy="45" r="7" fill="url(#bike_grad)"/>
+  
+  <!-- Bras -->
+  <line x1="100" y1="65" x2="90" y2="70" stroke="url(#bike_grad)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="65" x2="125" y2="68" stroke="url(#bike_grad)" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Jambes -->
+  <line x1="105" y1="72" x2="100" y2="90" stroke="url(#bike_grad)" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "name": "sport-training-app",
+  "version": 2,
+  "framework": "nextjs",
+  "projectSettings": {
+    "outputDirectory": ".next"
+  },
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "env": {
+    "STRAVA_CLIENT_ID": {
+      "description": "Strava Client ID from https://www.strava.com/settings/api"
+    },
+    "STRAVA_CLIENT_SECRET": {
+      "description": "Strava Client Secret from https://www.strava.com/settings/api"
+    },
+    "STRAVA_REDIRECT_URI": {
+      "description": "OAuth redirect URI - set to https://popop21.vercel.app/api/auth/strava/callback in production"
+    },
+    "JWT_SECRET": {
+      "description": "JWT secret key for authentication"
+    },
+    "DATABASE_URL": {
+      "description": "Database URL for Prisma"
+    },
+    "NEXT_PUBLIC_API_URL": {
+      "description": "Public API URL - set to https://popop21.vercel.app in production"
+    }
+  }
+}
