@@ -119,6 +119,37 @@ npm install -g vercel
 vercel
 ```
 
+## 🌐 Déploiement sur Netlify
+
+Pour déployer sur Netlify (utilisez plutôt Vercel pour Next.js, mais Netlify est possible):
+
+1. Ajoutez `netlify.toml` à la racine (déjà présent):
+   - build command : `npm run build`
+   - publish : `.netlify/output`
+   - plugin : `@netlify/plugin-nextjs`
+
+2. Installez le plugin localement:
+```bash
+npm install --save-dev @netlify/plugin-nextjs
+```
+
+3. Push sur GitHub et connectez le repo à Netlify.
+4. En Netlify dashboard > Site settings > Build & deploy > Environment > Add variables :
+   - `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REDIRECT_URI=https://popop21.netlify.app/api/auth/strava/callback`, `JWT_SECRET`, `DATABASE_URL`, `NEXT_PUBLIC_API_URL=https://popop21.netlify.app`
+
+5. Sur Strava :
+   - Autorization Callback Domain : `popop21.netlify.app`
+
+6. Déployez et attendez la fin, puis vérifiez l’URL.
+
+> Si vous obtenez `404` sur `/`, ajoutez un redirect Netlify minimal (dans `netlify.toml`):
+> ```toml
+> [[redirects]]
+>   from = "/*"
+>   to = "/index.html"
+>   status = 200
+> ```
+
 ## 📊 Structure du Projet
 
 ```
